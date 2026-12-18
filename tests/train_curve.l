@@ -1,0 +1,11 @@
+;;; Copy task length 3 training curve (corrected SEP layout; D8 H2 DH4 FF16 L1).
+(define TC-LEN 3)
+(define TC-REV false)
+(define TC-M (tf-random-model CR-V 8 2 4 16 16 1 12345))
+(emit "TC-INIT-EVAL" (cr-eval TC-M TC-LEN TC-REV))
+(emit "TC-INIT-LOSS" (cr-loss-eval TC-M TC-LEN TC-REV))
+(define TC-R (cr-train TC-M TC-LEN TC-REV 600 32768 100))
+(emit "TC-LAST" (tf-nth TC-R 0))
+(emit "TC-LOG" (tf-nth TC-R 1))
+(emit "TC-EVAL" (cr-eval TC-M TC-LEN TC-REV))
+(emit "TC-LOSS" (cr-loss-eval TC-M TC-LEN TC-REV))

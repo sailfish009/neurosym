@@ -1,0 +1,6 @@
+(define EC-M (tf-model-load "checkpoints/copy_l3.model"))
+(emit "EC-COPY-EVAL" (cr-eval EC-M 3 false))
+(emit "EC-COPY-LOSS" (cr-loss-eval EC-M 3 false))
+(define ER-M (tf-model-load "checkpoints/reverse_l3.model"))
+(emit "EC-REV-EVAL" (cr-eval ER-M 3 true))
+(emit "EC-REV-LOSS" (cr-loss-eval ER-M 3 true))

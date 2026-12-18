@@ -1,0 +1,13 @@
+src/neurosym/tensor.l
+src/neurosym/model.l
+src/neurosym/backward.l
+src/neurosym/tasks.l
+src/neurosym/checkpoint.l
+src/neurosym/tasks_v3.l
+src/neurosym/variants.l
+src/neurosym/neurosym.l
+src/neurosym/lattice.l
+src/neurosym/lattice_grad.l
+src/neurosym/sudoku_data.l
+src/neurosym/sudoku_task.l
+src/neurosym/ldt_task.l
