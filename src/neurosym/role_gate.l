@@ -1,0 +1,45 @@
+;;; role_gate.l — neurosym v0.0074 symbolic role-admissibility gate
+;;; Used after maru_rerank.l. Feature index 24 is role_admissible.
+(define RG-ADMIT-FEAT 24)
+
+(define-function rg-has-feat (feats idx)
+  (let ((cur feats) (hit false))
+    (while (pair? cur)
+      (if (= (car cur) idx) (set hit true))
+      (set cur (cdr cur)))
+    hit))
+
+(define-function rg-row-admit (r)
+  (if (rg-has-feat (mrr-nth r 3) RG-ADMIT-FEAT) 1 0))
+
+(define-function rg-group-admit (rows)
+  (let ((cur rows) (hit 0))
+    (while (pair? cur)
+      (if (= (rg-row-admit (car cur)) 1) (set hit 1))
+      (set cur (cdr cur)))
+    hit))
+
+(define-function rg-gated-linear-test-rows (groups)
+  (let ((cur groups) (out ()))
+    (while (pair? cur)
+      (let* ((g (car cur)) (rows g) (ci 0) (ga (rg-group-admit g)))
+        (while (pair? rows)
+          (let* ((r (car rows)) (ad (rg-row-admit r))
+                 (s (mrr-lin-score (mrr-nth r 3))))
+            (set out (cons (list (mrr-nth r 0) (mrr-nth r 1) ci
+                                 (mrr-nth r 2) s ad ga) out)))
+          (set rows (cdr rows))
+          (set ci (+ ci 1))))
+      (set cur (cdr cur)))
+    (mrr-rev out ())))
+
+(define-function mrr-gated-linear-run (epochs lr)
+  (mrr-lin-init)
+  (let* ((tg (mrr-groups MRR-TRAIN))
+         (eg (mrr-groups MRR-TEST)))
+    (let ((ep 0) (changed true))
+      (while (and (< ep epochs) changed)
+        (set changed false)
+        (set changed (mrr-lin-epoch tg lr changed))
+        (set ep (+ ep 1)))
+      (list ep MRR-NFEAT (rg-gated-linear-test-rows eg)))))

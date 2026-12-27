@@ -1,0 +1,40 @@
+{
+  "K_loops": 5,
+  "features": {
+    "flat": [
+      "edge",
+      "out_deg",
+      "in_deg"
+    ],
+    "join": [
+      "path",
+      "edge",
+      "join_exists_w",
+      "out_deg",
+      "in_deg"
+    ],
+    "nojoin": [
+      "path",
+      "edge",
+      "out_deg",
+      "in_deg"
+    ]
+  },
+  "modes": [
+    "join",
+    "nojoin",
+    "flat"
+  ],
+  "seeds": [
+    10801,
+    10802,
+    10803,
+    10804,
+    10805
+  ],
+  "test_N": [
+    6,
+    8
+  ],
+  "train_N": 4
+}

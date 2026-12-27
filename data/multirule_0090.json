@@ -1,0 +1,70 @@
+{
+  "arms": {
+    "flat": 19,
+    "gated": 23,
+    "raw": 12
+  },
+  "eval_states": {
+    "3": 27,
+    "4": 81,
+    "5": 243
+  },
+  "rule_bits": [
+    "b_dest",
+    "b_adj",
+    "b_empty"
+  ],
+  "rule_semantics": "legal = source_nonempty AND top_of_source AND (!b_dest OR no_smaller_on_dest) AND (!b_adj OR |from-to|=1) AND (!b_empty OR dest_empty); move top disk from->to else unchanged",
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "test_rules": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "train_rules": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "train_states_3d": 27
+}

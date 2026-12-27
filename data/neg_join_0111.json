@@ -1,0 +1,26 @@
+{
+  "K_loops": 5,
+  "extra_arm": "no_negation",
+  "join_gate": "2->8 tanh->1 sigmoid trained on 4 AND examples; max over w transitive join",
+  "modes": [
+    "learned_gates",
+    "nojoin",
+    "flat"
+  ],
+  "operator": "P0=A(E,X); P<-P OR exists w P(u,w)&P(w,v); K=5 monotone loops",
+  "pE": 0.18,
+  "pX": 0.15,
+  "pred_gate": "2->8 tanh->1 sigmoid trained on 4 examples of E AND NOT X",
+  "seeds": [
+    11101,
+    11102,
+    11103,
+    11104,
+    11105
+  ],
+  "test_N": [
+    6,
+    8
+  ],
+  "train_N": 4
+}

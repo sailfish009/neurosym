@@ -1,140 +1,88 @@
-# neurosym_v0.0007
+# neurosym v0.0122
 
-Maru-native neural-symbolic experiment platform for CPU analysis (no PyTorch,
-no GPU). Q16 fixed point (1.0 = 65536) runs on the freestanding Maru runtime
-`/research/maru_v0.0005`. This series was renamed from `maru_neural_v0.0006`
-to `neurosym`, bumped to v0.0007, and moves source from `src/neural/` to
-`src/neurosym/`.
+Latest experiment: Turing-style dialogue memory response-ranking training
+with a stateful candidate MLP, kernel-gated selection, overwrite/paraphrase
+OOD evaluation, and a Maru VeIR Language Dialect frame/certificate bridge.
+Pure Python stdlib CPU + `maru_v0.0034`; reference `neurosym_v0.0121`
+untouched.
 
-## Current status (v0.0007)
+## Latest result (v0.0122)
 
-### 1. Maru runtime dependency
-- Dependency: `/research/maru_v0.0005` (`tools/maru_env.sh` default).
-- Maru v0.0005 adds an adaptive scale-invariant Q16 Adam kernel
-  (`maru_q16_adam_step_hi`) with per-array power-of-two gradient
-  normalization, scaled moment books, overflow-safe integer sqrt, and
-  optional AdamW decoupled weight decay.
-- Maru gates: `bash verify.sh` in `/research/maru_v0.0005` ->
-  `V0005-MARU-ALL-PASS`; self-host fixed point at generation 2.
+- Task: multi-turn episodes write `food/drink/media/activity` slots
+  (including same-slot overwrite/correction); a paraphrased question asks a
+  slot; candidate responses are latest correct value, stale value,
+  other-slot value, or generic deflection.
+- Model: 19-feature stateful candidate MLP (lexical query cues, query-slot
+  one-hot, is_generic, slot_match, value_latest, value_stale, value_other,
+  recency, overwrite flag, history mask; 16 hidden; 5 seeds
+  12201..12205); 400 train / 200 OOD test episodes.
+- Kernel gate: only responses matching the independent memory oracle are
+  accepted; raw wrong selections count as failures; unsound accepted = 0.
+- Results:
+  - stateful main raw accuracy **1.000**, overwrite accuracy **1.000**,
+    stale-selected **0.000**, kernel-gated unsound **0**;
+  - flat_mlp **0.520**, frozen **0.415**, random **0.253**;
+  - Maru `veir-lang` bridge: 8/8 turns pass `ln-check-frame` and response
+    certificate `cert-ok`.
+- Gate `G-NS-TURING-MEMORY-POLICY-0122` **9/9 PASS**; suite
+  `NS0122-TRANSFORMER-ALL-PASS`; manifest
+  `979a9295b265b0add27898f1a63ee5f6314de31b55d14568124a7a396102c527`.
+- Verify: `cd /research/neurosym_v0.0122 && ./verify.sh` (~15 s).
+- Details: `docs/release-0122.md`, `00-prereg-0122.sh`.
 
-### 2. Transformer / neural baseline (inherited, fast gates in `verify.sh`)
-- Q16 tensor kernels and Lisp fallbacks, manual reverse-mode backward,
-  Adam/sign step, binary checkpoints, deterministic CPU training.
-- Tasks: Copy/Reverse, Dyck-2 LM and legacy classification, 2-digit
-  arithmetic, variant ablations and static controls.
-- Gates include `G-TF-TENSOR`, `G-TF-FORWARD`, `G-TF-GRAD` (FD max 392),
-  `G-TF-TRAIN-DET` (TD-LOSS20 94450), `G-TF-EVAL` (Copy/Reverse 8/8 exact),
-  `G-TF-ABLATE`, `G-TF-CPU`, `G-TF-V3-DATA/EVAL`, `G-TF-TRAIN-TIMING`,
-  `G-TF-SEQ-SCALE`.
-- `bash verify.sh` -> `NS0007-TRANSFORMER-ALL-PASS`.
+## Recent lineage
 
-### 3. Neurosymbolic pointer probe (v0.0005 lineage)
-- `src/neurosym/neurosym.l`, `tools/neurosym_probe.py`.
-- Copy L3 attention head0 yields 8/8 symbolic pointer body execution
-  (24/24 pointer tokens); L4 OOD pointer fails (0/32) while neural token
-  accuracy is 33/160. Details: `docs/neurosym-0005-probe1.md`.
+- **v0.0121**: E-graph equality saturation with congruence closure,
+  min-size extraction, trusted rewrite-trace verification and Maru VeIR
+  original/extracted run/certificate bridge. Gate `G-NS-EGRAPH-REWRITE-0121`
+  11/11 PASS; semantic equivalence 1.000, unsound 0, reduction 0.3441.
+- **v0.0120**: iterative neural rewrite planner over VeIR arithmetic
+  expressions with kernel-validated loop; gate
+  `G-NS-VEIR-REWRITE-ITER-0120` 11/11 PASS; reduction 0.2947 vs random
+  0.2034 and v0.0119 greedy 0.2024.
+- **v0.0119**: kernel-gated VeIR rewrite-rule proposer; exposed and fixed
+  trusted `sub-zero -> rhs_zero` and trusted-only rewrite matching in
+  `maru_v0.0032`; gate `G-NS-VEIR-REWRITE-0119` 10/10 PASS.
+- **v0.0116-v0.0118**: cell-level temporal LIF (leak, synaptic delay,
+  refractory, inhibition, local eligibility/homeostasis), temporal-only
+  Q16/Maru port, and ordered-premise temporal task.
+- **v0.0114-v0.0115**: Q16 working-memory slot binding with overwrite
+  corrections and Q16 no-repeat action policy.
+- **v0.0107-v0.0113**: kernel-feedback eligibility binding, relational
+  join lattice closure, learned common-successor join, learned negation
+  gate, multi-variable depth composition, and combined negation+depth.
+- All experiments retain per-version `00-prereg-*.sh`, `docs/release-*.md`,
+  `verify.sh`, audit/manifest JSON under `out/`, and untouched reference
+  trees.
 
-### 4. Lattice deduction / 4x4 Sudoku experiment branch
-- `src/neurosym/lattice.l`: packed `[S=16, C=4]` LATSTATE candidate grid,
-  threshold elimination, branch + Undo Trail rollback/commit; gate
-  `G-LAT-TRAIL`.
-- `src/neurosym/lattice_grad.l`: looped bidirectional pre-norm lattice model
-  (`lat-*`), h0 reinjection, outer loop LayerNorm, per-loop BCE/CE/conflict
-  heads, loop-averaged loss option, multi-head attention (`*lat-heads*`),
-  fixed 2D row/col/box position features, C fast layer (`lat-layer-forward-c`
-  / `lat-layer-bwd-c`).
-- Gradient gates: `G-LAT-GRAD` (FD max 1791 Q16) and `G-LAT-MULTI-GRAD`
-  (H=2 + loop-avg, FD max 943 Q16).
-- `src/neurosym/sudoku_data.l` (generated by `tools/gen_sudoku.py`, seed
-  20260606): `SD-TRAIN` 96 (80 valid unique 8-clue + 16 conflict),
-  `SD-TRAIN-SHUFFLED` 96, `SD-HELDOUT` 40 (32 valid + 8 conflict).
-- `src/neurosym/sudoku_task.l`: encoding, validation, symbolic baseline
-  (`sd-solve`: packed LATSTATE unit propagation + trail DFS; held-out 32/32
-  valid exact, 8/8 invalid unsat, 0 backtracks), predictions, Q16 Adam and
-  assurance evaluation.
-- `src/neurosym/ldt_task.l`: LDT candidate-state generator (initial /
-  partial consistent / near-solved / wrong-branch conflict / moderate),
-  state-conditioned training, deduction evaluation, `ldt-cos-pi`,
-  `ldt-lr-cos` (10% warmup + cosine to 5%), `ldt-train-v7` (adaptive Adam,
-  unscaled backward gradients, AdamW wd 0.1).
-- Gates: `G-SUDOKU-BASE` in `verify.sh`; recorded sweeps checked by
-  `bash verify_sudoku.sh` and `bash verify_ldt.sh`.
+## Runtime / requirements
 
-## Latest measurements (LDT v7, 2026-12-18)
-
-Pre-registration: `docs/prereg-0007-ldt-v7.md` (SHA-256 recorded in
-`out/prereg-0007-ldt-v7.sha256`). Setting: first 16 valid SD-TRAIN records,
-held-out 32 valid + 8 conflict, D=16 FF=32 H=2, 2000 steps, lr0=164 Q16,
-warmup+cosine, adaptive Adam, averaged reported loss, unscaled backward
-gradients, AdamW wd=0.1, T={1,2,4,8}, D2 shuffled T8, T_eval=T primary and
-T_eval=16 descriptive.
-
-Held-out tuple `(valid_n, deduced, unsound, puzzles_unsound, solved_exact,
-blank_cell_exact, conflict_tp, conflict_fn)`:
-
-| arm | T | eval@T | eval@16 blank |
-|---|---:|---|---:|
-| A_T1 | 1 | `(32, 859, 198, 32, 0, 56, 0, 8)` | 44 |
-| A_T2 | 2 | `(32, 833, 162, 32, 0, 88, 0, 8)` | 108 |
-| A_T4 | 4 | `(32, 834, 188, 32, 0, 67, 0, 8)` | 89 |
-| A_T8 | 8 | `(32, 1024, 256, 32, 0, 0, 0, 8)` | 0 |
-| D2 shuffled T8 | 8 | `(32, 1024, 256, 32, 0, 0, 0, 8)` | 0 |
-
-Verdicts: H1 loop scaling FAIL, H2 soundness FAIL, H3 control FAIL, H4
-symbolic PASS. Key result: the corrected optimizer removes the all-negative
-collapse at T=1/2/4 (T2 blank_exact 88/256, unsound 162/833 = 19.4%; T4
-67/256), while T8 still collapses (loop-count-dependent stability/lr limit).
-Recorded earlier v1-v6 results, retractions, and diagnostics are under
-`docs/` and `out/` (v1-v6 retraction notice in
-`docs/implementation-deviation-flag-order.md`; collapse diagnosis in
-`docs/diagnosis-collapse-0006.md`; latest summary in `docs/release-0007.md`).
-No DLM transfer yet.
-
-## Run / verify
-
-```bash
-cd /research/neurosym_v0.0007
-source tools/maru_env.sh                 # MARU_ROOT=/research/maru_v0.0005
-bash verify.sh                           # NS0007-TRANSFORMER-ALL-PASS
-bash verify_sudoku.sh                    # recorded Sudoku sweep invariants
-bash verify_ldt.sh                       # recorded LDT v2-v7 prereg hashes/results
-python3 tools/run_ldt_sweep_v7.py        # full v7 sweep (parallel, ~10+ min)
-```
-
-For Maru itself:
-
-```bash
-cd /research/maru_v0.0005
-bash verify.sh                           # V0005-MARU-ALL-PASS
-bash tools/selfhost_fixedpoint.sh       # self-host fixed point gen 2
-```
+- Pure Python stdlib CPU for neural/rewrite experiments; no torch, NumPy,
+  or GPU.
+- Latest Maru VeIR runtime used by bridges: `/research/maru_v0.0034`
+  (`veir-ir.l`, `veir-meta.l`, `veir-lang.l`).
+- Reference trees are not modified; each version copies only its own
+  working tree.
 
 ## Layout
-- `src/neurosym/` — tensor/transformer/neurosym/lattice/Sudoku/LDT modules
-  (load order in `channel.lst`)
-- `tests/` — fast gates, finite-difference checks, task/data tests, arm
-  runners
-- `tools/` — dataset generator, measurement scripts, sweep runners,
-  `maru_env.sh`
-- `docs/` — release notes, preregistrations, diagnostics, result tables
-- `out/` — emitted gate logs, sweep outputs, result JSON, prereg hashes
-- `checkpoints/` — inherited v0.0002/v0.0003 task checkpoints
 
-## Important engineering notes
-- Call `(tf-reset-flags)` before setting `*tf-causal*`, `*tf-use-bias*`,
-  `*tf-c-attn*` in scripts; setting before reset was a previously fixed
-  execution defect (see `docs/implementation-deviation-flag-order.md`).
-- `*lat-loop-avg*` averages the reported loss; for training with Q16 Adam,
-  keep backward gradients unscaled (`*lat-bwd-no-avg* 1` or `*lat-loop-avg* 0`)
-  to avoid pre-Adam LSB truncation on small layer gradients.
-- `*lat-adam-hi* 1` selects the Maru v0.0005 adaptive Adam; `*lat-adam-gmax*`
-  bounds per-element gradients, and `*lat-wd*` is AdamW weight decay Q16.
-- PyTorch is not in the implementation path; models are small CPU Q16
-  analysis references.
+- `tools/run_turing_memory_policy_bench.py` - v0.0122 training/eval gate;
+- `tools/run_egraph_rewrite_bench.py` - v0.0121 E-graph gate;
+- `tools/run_veir_iter_rewrite_bench.py` - v0.0120 iterative planner gate;
+- earlier `tools/run_*_bench.py` retained from copied lineage;
+- `src/neurosym/` - Maru Lisp Q16/kernel sources retained from lineage;
+- `data/` - per-version task/config JSON/lisp data;
+- `docs/release-0122.md` - latest release details;
+- `verify.sh` - latest v0.0122 gate entrypoint.
 
-## Lineage
-- `transformer_v0.0001..0003` (CPU Q16 transformer, backward/Adam/tasks)
-- `transformer_v0.0004` -> `maru_neural_v0.0005` -> `maru_neural_v0.0006`
-  (Maru v0.0003 C kernels; neurosym pointer probe; lattice/Sudoku/LDT)
-- `neurosym_v0.0007` (this tree): rename + Maru v0.0005 adaptive Adam +
-  LDT v7 optimizer/schedule experiment.
+## Limits
+
+- v0.0122 is a synthetic template/candidate-set memory ranking experiment;
+  no open-domain generative content and no DLM grammar-profile integration
+  yet.
+- E-graph v0.0121 covers local arithmetic reductions, not AC
+  associativity/commutativity/distributivity or Knuth-Bendix completion.
+- Neural rewrite planners are greedy/local applicability scorers; no
+  learned global rewrite-order/value search yet.
+- Maru language bridge validates frames/certificates but is not yet a full
+  natural-language understanding pipeline.

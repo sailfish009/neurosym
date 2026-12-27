@@ -1,0 +1,25 @@
+{
+  "M_values": [
+    4,
+    6
+  ],
+  "T": 2,
+  "arms": [
+    "local",
+    "frozen",
+    "random"
+  ],
+  "budgets": {
+    "4": 150,
+    "6": 350
+  },
+  "local_rule": "W[c][a]+=lr*reward*E[c][a] with delayed kernel step verdict; E decays 0.9/tag; clamp +-4Q",
+  "q16": 65536,
+  "seeds": [
+    10701,
+    10702,
+    10703,
+    10704,
+    10705
+  ]
+}

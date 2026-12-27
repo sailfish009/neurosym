@@ -1,0 +1,18 @@
+{
+  "fault_probs": [
+    0.0,
+    0.5
+  ],
+  "n_episodes": 100,
+  "prune_threshold": 0.1,
+  "seeds": [
+    10301,
+    10302,
+    10303,
+    10304,
+    10305
+  ],
+  "test_N": 6,
+  "test_T": 5,
+  "train_N": 4
+}
