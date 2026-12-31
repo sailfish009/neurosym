@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/bara_q16.l",
+      "path": "src/neurosym/bara_q16.l",
+      "sha256": "18fc19fd3f0634022b433853395678c20b4e9b6ae57a24d84885e576c186e5dc",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/dlm_proof_bridge.l",
+      "path": "src/neurosym/dlm_proof_bridge.l",
+      "sha256": "ab1885dcd2f7ce09c2ebaf6737df948288981c91030d53a75edf1442a73e7532",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/hanoi_kernel.l",
+      "path": "src/neurosym/hanoi_kernel.l",
+      "sha256": "6ff06329c2052c16cf0a048adce986580d57d130c759840b8963817503196585",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/hanoi_rule110_kernel.l",
+      "path": "src/neurosym/hanoi_rule110_kernel.l",
+      "sha256": "85fb6900686a8618998c22890a4a79b48970d32eac7c80e751ce44ee6f38b2db",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/horn_cond_kernel.l",
+      "path": "src/neurosym/horn_cond_kernel.l",
+      "sha256": "d353fc0de6957d4e0c6f8d404850ce2cd4c16b48d6663928ad3bb67dfe8bdc4c",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/horn_kernel.l",
+      "path": "src/neurosym/horn_kernel.l",
+      "sha256": "1eeeeabf625ace7facc44dc718b6e50a7d0273e374b1767e50a4b1430b72a800",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/horn_q16.l",
+      "path": "src/neurosym/horn_q16.l",
+      "sha256": "12cc9678bd795f043d38d315eca85a153480d539b67bb3ca71d1ab34a57fff59",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/horn_solver.l",
+      "path": "src/neurosym/horn_solver.l",
+      "sha256": "2c3ab4cc94446a001cd64d2c1dc8deb02f0af58e06b185c97e2a89d7a5079b25",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/lattice_action_q16.l",
+      "path": "src/neurosym/lattice_action_q16.l",
+      "sha256": "9a6ea8fb6fc3c1fe9906289c43660de16930beac129a39ec0d9f7d6d442b2297",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/lattice_q16.l",
+      "path": "src/neurosym/lattice_q16.l",
+      "sha256": "43272bf3feffba03234d9cecffc7ef2380aefd1425fd43828c6989035610e474",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/lrtm_q16.l",
+      "path": "src/neurosym/lrtm_q16.l",
+      "sha256": "fdd74b9aab496b98dc7e093eb4a67dd76204150ba018eb1fc6ba8d7eb420e035",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/maru_rerank.l",
+      "path": "src/neurosym/maru_rerank.l",
+      "sha256": "48607a0c6b67eb20241954acbb15e5fdff304694a5ea79bd9a42aa260a17c8f4",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/role_gate.l",
+      "path": "src/neurosym/role_gate.l",
+      "sha256": "50a5afcf26c07d26d1f530a96b230a263373d0dabe643ff4032c72e985c2eb7a",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0145/src/neurosym/temporal_q16.l",
+      "path": "src/neurosym/temporal_q16.l",
+      "sha256": "e069ab9d434afee6c06570a1d99c595f47a9f89428e11039d6d14c6ca2ba7d8b",
+      "version": "neurosym_v0.0145"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0231/tools/build_theory_store_0231.py",
+      "path": "src/tools/build_theory_store_0231.py",
+      "sha256": "c817487275206ff83a8cbfc6c0b530c15956e19775e987e1e8d3f52d46da095a",
+      "version": "neurosym_v0.0231"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0232/tools/build_s1_weight_experience_bridge_0232.py",
+      "path": "src/tools/build_s1_weight_experience_bridge_0232.py",
+      "sha256": "feb2be1f9f0720e37eaac7049adb952dd360ac86f81047daf25d7c3575d48a9f",
+      "version": "neurosym_v0.0232"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0233/tools/integrate_s1_weight_experience_0233.py",
+      "path": "src/tools/integrate_s1_weight_experience_0233.py",
+      "sha256": "fb2532717e63542c49b2faa9fab249d4f64ab7e4bbac654af52d86905351a40a",
+      "version": "neurosym_v0.0233"
+    },
+    {
+      "origin": "/research/BACKUP/neurosym_v0.0234/tools/evaluate_transfer_0234.py",
+      "path": "src/tools/evaluate_transfer_0234.py",
+      "sha256": "77c4a5ad93070f14bc284584dfe2db6acd1cdcba8c960b820889e771c53e3d53",
+      "version": "neurosym_v0.0234"
+    },
+    {
+      "origin": "/research/neurosym_v0.0235/tools/final_audit_0235.py",
+      "path": "src/tools/final_audit_0235.py",
+      "sha256": "997af138f1cc855d22ea7227b42dd106a20ff71d978e25d3fad7d9f092c4400d",
+      "version": "neurosym_v0.0235"
+    }
+  ],
+  "source_bundle_version": "neurosym_v0.0235-source-bundle-v1"
+}

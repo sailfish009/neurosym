@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-OUT=out; mkdir -p "$OUT"
-python3 tools/run_turing_memory_policy_bench.py > "$OUT/turing_memory_policy_0122_verify.txt" 2>&1 || { echo "G-NS-TURING-MEMORY-POLICY-0122 FAIL"; cat "$OUT/turing_memory_policy_0122_verify.txt"; exit 1; }
-grep -qF "G-NS-TURING-MEMORY-POLICY-0122 PASS" "$OUT/turing_memory_policy_0122_verify.txt" || { echo "G-NS-TURING-MEMORY-POLICY-0122 FAIL (gate)"; cat "$OUT/turing_memory_policy_0122_verify.txt"; exit 1; }
-echo "G-NS-TURING-MEMORY-POLICY-0122 PASS"
-echo "NS0122-TRANSFORMER-ALL-PASS"
+mkdir -p out data
+python3 tools/final_audit_0235.py > out/s1_weight_experience_final_0235_verify.txt 2>&1 || { echo "G-DLM-S1-WEIGHT-EXPERIENCE-FINAL-0235 FAIL"; cat out/s1_weight_experience_final_0235_verify.txt; exit 1; }
+grep -qF "G-DLM-S1-WEIGHT-EXPERIENCE-FINAL-0235 PASS" out/s1_weight_experience_final_0235_verify.txt || { echo "G-DLM-S1-WEIGHT-EXPERIENCE-FINAL-0235 FAIL (gate)"; cat out/s1_weight_experience_final_0235_verify.txt; exit 1; }
+grep -qF "NS0235-S1-WEIGHT-EXPERIENCE-FINAL-ALL-PASS" out/s1_weight_experience_final_0235_verify.txt || { echo "G-DLM-S1-WEIGHT-EXPERIENCE-FINAL-0235 FAIL (suite)"; cat out/s1_weight_experience_final_0235_verify.txt; exit 1; }
+echo "G-DLM-S1-WEIGHT-EXPERIENCE-FINAL-0235 PASS"
+echo "NS0235-S1-WEIGHT-EXPERIENCE-FINAL-ALL-PASS"
